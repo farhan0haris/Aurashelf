@@ -22,9 +22,11 @@ export async function GET(
     return new NextResponse("Not found", { status: 404 });
   }
   const ext = path.extname(filename).replace(".", "").toLowerCase();
-  let body: Uint8Array;
+  let body: ArrayBuffer;
   try {
-    body = new Uint8Array(fs.readFileSync(filePath));
+    const bytes = fs.readFileSync(filePath);
+    body = new ArrayBuffer(bytes.byteLength);
+    new Uint8Array(body).set(bytes);
   } catch {
     return new NextResponse("Not found", { status: 404 });
   }
