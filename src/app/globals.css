@@ -634,3 +634,21 @@ body:has(.lotus-home) .site-meadow-veil{background:linear-gradient(90deg,rgba(24
 .meadow-hero-window span{font:10px var(--font-geist-mono),monospace;letter-spacing:.1em;background:var(--background);color:var(--foreground);padding:8px 12px;border-radius:99px}
 @media(max-width:780px){.meadow-hero-window{min-height:200px}body:has(.lotus-home) .site-meadow-veil{background:linear-gradient(180deg,rgba(247,244,213,.95),rgba(247,244,213,.76))}.dark body:has(.lotus-home) .site-meadow-veil{background:linear-gradient(180deg,rgba(20,19,22,.96),rgba(20,19,22,.76))}}
 @media(prefers-reduced-motion:reduce){.site-meadow-veil{transition:none}}
+
+/* Visible animated scenery, with a seamless canvas fallback and no section masks. */
+.site-meadow{z-index:0}
+.site-meadow>.meadow-fallback{position:absolute;inset:0;width:100%;height:100%;display:block}
+.site-meadow>div:not(.site-meadow-veil){position:absolute!important;inset:0;opacity:0;transition:opacity .6s}
+.site-meadow>div[data-rendered="true"]{opacity:1}
+.lotus-main,.lotus-footer{position:relative;z-index:1}
+.site-meadow-veil,body:has(.lotus-home) .site-meadow-veil{background:linear-gradient(90deg,rgba(247,244,213,.81),rgba(247,244,213,.69) 52%,rgba(247,244,213,.40))}
+.dark .site-meadow-veil,.dark body:has(.lotus-home) .site-meadow-veil{background:linear-gradient(90deg,rgba(20,19,22,.77),rgba(20,19,22,.62) 52%,rgba(20,19,22,.38))}
+.lotus-home .lotus-mood-section::before,.lotus-home .lotus-journal-band::before,.lotus-home .lotus-end::before{display:none}
+.lotus-hero-top,.lotus-hero-bottom,.lotus-page-heading,.lotus-journal-band,.lotus-chapters article,.journal-summary,.journal-index a,.lotus-insights,.lotus-filter-tabs,.river-mood,.lotus-footer{border-color:transparent}
+.lotus-shelf-workspace .lotus-toolbar{border:0}
+.river-mood[aria-current=page]{border-color:transparent;text-decoration:underline;text-underline-offset:8px}
+.lotus-nav,.dark .lotus-nav{border:0;background:color-mix(in srgb,var(--background) 69%,transparent)}
+.lotus-main{color:var(--foreground)}
+.lotus-page-heading p,.river-words small,.lotus-kicker,.river-index{color:var(--foreground)}
+.lotus-home .lotus-hero-copy>p{color:var(--foreground)}
+@media(max-width:780px){.site-meadow-veil,body:has(.lotus-home) .site-meadow-veil{background:rgba(247,244,213,.72)}.dark .site-meadow-veil,.dark body:has(.lotus-home) .site-meadow-veil{background:rgba(20,19,22,.68)}}

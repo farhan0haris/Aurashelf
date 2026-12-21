@@ -1418,6 +1418,7 @@ export default function MeadowBlush(props: MeadowBlushProps) {
             layer(nearScene, nearRT, nearTmp, blurK * 0.022 * 0.5)
             screen.material = postMat
             renderer.render(screenScene, screenCam)
+            host.dataset.rendered = "true"
         }
         raf = requestAnimationFrame(frame)
 
