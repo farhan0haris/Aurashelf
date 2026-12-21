@@ -40,3 +40,7 @@ Next.js, TypeScript, React, Tailwind CSS, CSS 3D and browser storage.
 ## License
 
 MIT.
+
+## Animated scenery
+
+The global animated meadow adapts the supplied [Still Sunset Meadow by Originkit](https://www.originkit.dev/components/still-sunset-meadow?preset=base), with a persistent root-layout canvas, theme-dependent sunset/midnight lighting, pointer events, capped resolution and a reduced-motion fallback. Verify the original component's redistribution terms before publishing.

@@ -1,3 +1,4 @@
+// @ts-nocheck
 /* eslint-disable */
 // Still Sunset Meadow — Originkit
 
@@ -1305,9 +1306,12 @@ export default function MeadowBlush(props: MeadowBlushProps) {
         let lastTime = Number.NaN
         let keyDir = -1
         let last = -1
+        let lastDraw = -Infinity
         let raf = 0
         const frame = (now: number) => {
             raf = requestAnimationFrame(frame)
+            if (now - lastDraw < 1000 / 30 - 2) return
+            lastDraw = now
             const dt = last < 0 ? 0 : Math.min(0.05, (now - last) / 1000)
             last = now
             if (!visible || document.hidden || W < 2 || H < 2) return
