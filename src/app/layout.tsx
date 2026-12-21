@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Cormorant_Garamond, Manrope, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Nav } from "@/components/nav";
+import { SiteMeadow } from "@/components/site-meadow";
 
-const geistSans = Geist({
+const geistSans = Manrope({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
+
+const display = Cormorant_Garamond({variable:"--font-lotus-display",subsets:["latin"],weight:["400","500","600","700"],style:["normal","italic"]});
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
@@ -23,7 +25,7 @@ export const metadata: Metadata = {
     "A minimal, mood-based shelf for the books and movies you love.",
 };
 
-const THEME_SCRIPT = `(function(){try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)){document.documentElement.classList.add('dark');}}catch(e){}})();`;
+const THEME_SCRIPT = `(function(){var t=null;try{t=localStorage.getItem('theme')}catch(e){}var dark=t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.classList.toggle('dark',dark);document.documentElement.style.colorScheme=dark?'dark':'light';})();`;
 
 export default function RootLayout({
   children,
@@ -33,21 +35,18 @@ export default function RootLayout({
       lang="en"
       suppressHydrationWarning
       data-scroll-behavior="smooth"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${display.variable} h-full antialiased`}
     >
       <head>
-        <Script id="theme-init" strategy="beforeInteractive">
-          {THEME_SCRIPT}
-        </Script>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
+        <SiteMeadow />
         <Nav />
-        <main className="anim-main mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <main className="lotus-main anim-main">
           {children}
         </main>
-        <footer className="pb-8 text-center text-sm text-muted">
-          AuraShelf — track books &amp; movies by mood.
-        </footer>
+        <footer className="lotus-footer"><span>AURASHELF / THE PERSONAL CULTURE JOURNAL</span><span>BOOKS · FILMS · FEELINGS</span></footer>
       </body>
     </html>
   );

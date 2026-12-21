@@ -1,11 +1,17 @@
+"use client";
 import Link from "next/link";
-import { getItems, type ShelfFilters } from "@/lib/items";
+import type { ShelfFilters } from "@/lib/items";
+import {use} from "react";
+import {useLibrary,filterItems} from "@/lib/browser-library";
+import {LibraryLoading} from "@/components/library-loading";
 import { ShelfToolbar } from "@/components/shelf-toolbar";
 import { ShelfCard } from "@/components/shelf-card";
+import { MOODS } from "@/lib/constants";
 import { EmptyState } from "@/components/empty-state";
 
-export default async function ShelfPage(props: PageProps<"/shelf">) {
-  const searchParams = await props.searchParams;
+export default function ShelfPage(props: PageProps<"/shelf">) {
+  const searchParams = use(props.searchParams);
+  const {items:library,ready}=useLibrary();
 
   const filters: ShelfFilters = {
     q: typeof searchParams.q === "string" ? searchParams.q : undefined,
@@ -27,7 +33,7 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
         : undefined,
   };
 
-  const items = getItems(filters);
+  const items = filterItems(library,filters);
   const hasActiveFilters =
     filters.q ||
     filters.type ||
@@ -38,16 +44,12 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
     filters.favorite ||
     (filters.sort && filters.sort !== "recent");
 
+  if(!ready)return <LibraryLoading/>;
   return (
     <div className="animate-fade-up flex flex-col gap-6">
-      <header className="flex flex-col gap-1.5">
-        <h1 className="text-3xl font-semibold tracking-tight">My Shelf</h1>
-        <p className="text-muted">
-          Every book and movie that fits your mood.
-        </p>
-      </header>
+      <header className="lotus-page-heading"><div><span className="lotus-kicker">02 / THE COLLECTION</span><h1>Stories on your shelf.</h1><p>Keep what resonates, rediscover what you love.</p></div><Link href="/shelf/new" className="lotus-button">New story +</Link></header><nav aria-label="Quick mood filters" className="lotus-filter-tabs"><Link href="/shelf" aria-current={!filters.mood?"page":undefined}>All moods</Link>{MOODS.map(m=><Link key={m.value} href={"/shelf?mood="+m.value} aria-current={filters.mood===m.value?"page":undefined} >{m.emoji} {m.label}</Link>)}</nav>
 
-      <ShelfToolbar initial={filters} />
+      <div className="lotus-shelf-workspace"><ShelfToolbar key={JSON.stringify(filters)} initial={filters} /><div className="lotus-shelf-content flex flex-col gap-5">
 
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted">
@@ -55,7 +57,7 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
         </p>
         <Link
           href="/shelf/new"
-          className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-opacity hover:opacity-85"
+          className="lotus-button"
         >
           <span aria-hidden="true" className="text-base leading-none">+</span>
           Add item
@@ -80,12 +82,12 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
           />
         )
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="lotus-shelf-grid">
           {items.map((item) => (
             <ShelfCard key={item.id} item={item} />
           ))}
         </div>
       )}
-    </div>
+    </div></div></div>
   );
 }

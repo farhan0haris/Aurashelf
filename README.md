@@ -1,80 +1,46 @@
-# AuraShelf
+# AuraShelf · LOTUS
 
-A minimal, aesthetic web app for tracking **books and movies by mood**.
-
-Build your own personal shelf — add items, rate them, track their status, mark
-favorites, and filter your library by mood, genre, type, rating, or status.
-Library metadata is stored in SQLite and uploaded covers on local disk. No account or external API is required.
-
-> **Local, single-user application.** AuraShelf has no authentication or user isolation. Do not expose it on the public internet without adding access controls and persistent storage. Ephemeral serverless deployments are not suitable for durable SQLite data.
+A botanical culture journal for books, films and feelings.
 
 ## Features
 
-- **Animated landing page** — a 3D hero scene that follows the cursor, plus
-  features, CTA, and footer
-- **Dashboard** — totals, in-progress, completed, favorites, and recently added
-- **My Shelf** — grid of all items with search, filter (type / genre / mood /
-  rating / status / favorites) and sort (recent, oldest, rating, title)
-- **Add / Edit** — title, type (book / movie), genre, mood, rating, status, cover
-  (via URL *or* file upload), personal notes, favorite flag
-- **Item details** — cover, metadata, mood, rating, status, notes, edit / delete
-- **8 moods** — Calm · Happy · Romantic · Dark · Emotional · Exciting ·
-  Inspirational · Mysterious
-- **Light & dark mode** — with a manual toggle, remembers your choice
-- **Responsive** — works on desktop, tablet, and mobile
-
-## Tech
-
-- [Next.js 16](https://nextjs.org) (App Router, TypeScript, Tailwind CSS v4)
-- [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) for storage
-- No external API or hosted database required
+- Personal library with create, edit, delete, favorites, notes, ratings and cover artwork.
+- Mood garden and discovery recommendations from your unread/unwatched collection.
+- Journal dashboard with mood distribution, completion and average rating.
+- Search, filter and sort by type, genre, mood, minimum rating and status.
+- Local image uploads compressed in the browser, plus remote image URLs.
+- JSON export and restore, including uploaded cover data.
+- Light and dark botanical themes with Cormorant Garamond, Manrope and CSS 3D artwork.
 
 ## Getting started
 
-Requirements: **Node.js 20.9+** (tested on Node 24).
+Use Node.js 22+.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Run `npm run lint` and `npm run build` before releasing changes.
+Open http://localhost:3000. For production, run `npm run build` and `npm start`, or deploy to Vercel.
 
-Open http://localhost:3000. The database file (`data/aurashelf.db`) and any
-uploaded cover images (`data/covers/`) are created automatically on first use.
+## Storage and privacy
 
-## Production
+The current library uses browser localStorage, isolated by browser profile and site origin. There is no account, cloud synchronization or server database requirement. This makes the application usable on serverless hosting. Clearing browser data deletes your shelf; export JSON backups regularly using the Journal page. Restore replaces the current library after confirmation. Browser storage is not encrypted, and quotas vary; uploaded covers are compressed to reduce usage. Remote image URLs may contact third-party servers.
 
-```bash
-npm run build
-npm start
-```
+Older releases used SQLite and local uploaded files. Those files are not automatically migrated into browser storage. Keep a backup of the old data directory; the previous implementation remains in Git history. Preview and production domains have separate browser storage.
 
-## Project structure
+## Design
 
-```
-src/
-├── actions.ts                 # Server actions (create / update / delete / favorite)
-├── app/
-│   ├── page.tsx               # Landing page (marketing hero, features, CTA)
-│   ├── dashboard/             # Stats + recently added (+ loading skeleton)
-│   ├── shelf/                 # My Shelf (search/filter/sort) (+ loading)
-│   │   ├── new/               # Add item form
-│   │   └── [id]/              # Item details (+ loading) + edit form
-│   └── covers/[filename]/     # Serves uploaded cover images
-├── components/                # UI components (nav, cards, form, badges, hero, …)
-└── lib/
-    ├── db.ts                  # SQLite connection + schema
-    ├── items.ts               # Data access (CRUD, filters, stats)
-    ├── covers.ts              # Cover upload / delete helpers
-    ├── parse.ts               # Form → validated input
-    └── constants.ts           # Moods, genres, statuses, styling
-```
+Dark green `#0A3323`, moss `#839958`, beige `#F7F4D5`, rose `#D3968C`, midnight green `#105666`.
 
-## Data
+## Technology
 
-All data lives in `data/` (gitignored). Uploaded covers are stored in `data/covers/` and served at `/covers/…`. To back up your shelf, stop the app and copy the entire `data/` directory, including any SQLite WAL/SHM files and covers. To reset the library, stop the app and move the entire directory to a safe backup location before restarting. Remote cover URLs are loaded by the browser and may contact third-party servers.
+Next.js, TypeScript, React, Tailwind CSS, CSS 3D and browser storage.
 
 ## License
 
-MIT — use it, fork it, share it.
+MIT.
+
+## Animated scenery
+
+The global animated meadow adapts the supplied [Still Sunset Meadow by Originkit](https://www.originkit.dev/components/still-sunset-meadow?preset=base), with a persistent root-layout canvas, theme-dependent sunset/midnight lighting, pointer events, capped resolution and a reduced-motion fallback. Verify the original component's redistribution terms before publishing.
