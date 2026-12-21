@@ -1,24 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import type { ShelfItem } from "@/lib/items";
 import { moodEmoji } from "@/lib/constants";
 
-const HUES: Record<string, [string, string]> = {
-  calm: ["#d1fae5", "#a7f3d0"],
-  happy: ["#fef3c7", "#fde68a"],
-  romantic: ["#ffe4e6", "#fecdd3"],
-  dark: ["#e4e4e7", "#d4d4d8"],
-  emotional: ["#e0e7ff", "#c7d2fe"],
-  exciting: ["#ffedd5", "#fed7aa"],
-  inspirational: ["#ede9fe", "#ddd6fe"],
-  mysterious: ["#f3e8ff", "#e9d5ff"],
+const HUES: Record<string,[string,string]> = {
+  calm:["#F7F4D5","#839958"],happy:["#F7F4D5","#D3968C"],romantic:["#D3968C","#F7F4D5"],
+  dark:["#105666","#839958"],emotional:["#D3968C","#839958"],exciting:["#D3968C","#F7F4D5"],
+  inspirational:["#839958","#F7F4D5"],mysterious:["#105666","#D3968C"]
 };
-
-const FALLBACK_HUES: [string, string][] = [
-  ["#f1f5f9", "#e2e8f0"],
-  ["#fce7f3", "#fbcfe8"],
-  ["#dcfce7", "#bbf7d0"],
-  ["#fff7ed", "#fed7aa"],
-  ["#fef9c3", "#fde047"],
-];
+const FALLBACK_HUES: [string,string][] = [["#F7F4D5","#839958"],["#D3968C","#F7F4D5"],["#839958","#F7F4D5"]];
 
 function hueFor(
   item: Pick<ShelfItem, "title" | "mood">,
@@ -39,13 +30,16 @@ export function CoverArt({
   item: Pick<ShelfItem, "title" | "coverUrl" | "mood">;
   className?: string;
 }) {
-  if (item.coverUrl) {
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  if (item.coverUrl && failedUrl !== item.coverUrl) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={item.coverUrl}
         alt={`Cover for ${item.title}`}
         loading="lazy"
+        onError={() => setFailedUrl(item.coverUrl)}
+        referrerPolicy="no-referrer"
         className={`${className} object-cover`}
       />
     );
@@ -62,14 +56,14 @@ export function CoverArt({
     >
       <span
         className="text-3xl select-none"
-        style={{ color: "rgba(0,0,0,0.35)" }}
+        style={{ color: "#F7F4D5", textShadow: "0 1px 3px #0A3323" }}
         aria-hidden="true"
       >
         {item.mood ? moodEmoji(item.mood) : "\u{2728}"}
       </span>
       <span
         className="text-4xl font-bold tracking-tight select-none"
-        style={{ color: "rgba(0,0,0,0.4)" }}
+        style={{ color: "#0A3323", textShadow: "0 1px 2px #F7F4D5" }}
         aria-hidden="true"
       >
         {initial}

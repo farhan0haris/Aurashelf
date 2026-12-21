@@ -1,4 +1,4 @@
-# AuraShelf
+# AuraShelf · LOTUS
 
 A minimal, aesthetic web app for tracking **books and movies by mood**.
 
@@ -8,11 +8,17 @@ Library metadata is stored in SQLite and uploaded covers on local disk. No accou
 
 > **Local, single-user application.** AuraShelf has no authentication or user isolation. Do not expose it on the public internet without adding access controls and persistent storage. Ephemeral serverless deployments are not suitable for durable SQLite data.
 
+## LOTUS design
+
+A botanical culture journal built around dark green `#0A3323`, moss `#839958`, beige `#F7F4D5`, rose `#D3968C` and midnight green `#105666`. Day mode uses cream surfaces; night mode uses forest surfaces and rose accents. CSS-based 3D books, film reels and lily pond elements require no graphics library.
+
 ## Features
 
-- **Animated landing page** — a 3D hero scene that follows the cursor, plus
+- **Animated landing page** — a CSS 3D botanical book and film composition, plus
   features, CTA, and footer
-- **Dashboard** — totals, in-progress, completed, favorites, and recently added
+- **Journal dashboard** — totals, completion percentage, average rating, mood distribution, favorites and recently added
+- **Discover** — mood and media-type recommendations drawn from your existing unread/unwatched collection, ranked by favorites and rating
+- **Cover fallback** — unavailable remote covers display mood-colored artwork
 - **My Shelf** — grid of all items with search, filter (type / genre / mood /
   rating / status / favorites) and sort (recent, oldest, rating, title)
 - **Add / Edit** — title, type (book / movie), genre, mood, rating, status, cover

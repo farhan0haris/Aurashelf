@@ -418,3 +418,14 @@ body {font-family:var(--font-geist-sans),Arial,sans-serif;}
 @media(max-width:1050px){.lotus-shelf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.lotus-hero h1{font-size:clamp(44px,7vw,76px)}.lotus-art{min-height:420px}}
 @media(max-width:780px){.lotus-nav-inner{flex-wrap:wrap;gap:8px}.lotus-nav-links{order:3;flex:1 0 100%;justify-content:center;gap:22px}.lotus-nav-actions{margin-left:auto}.lotus-hero{grid-template-columns:1fr}.lotus-hero h1{font-size:clamp(54px,10vw,82px)}.lotus-art{min-height:370px}.lotus-section-heading{grid-template-columns:1fr;gap:12px}.lotus-mood-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lotus-journal-band,.lotus-insights{grid-template-columns:1fr;gap:24px}.lotus-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.lotus-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lotus-detail .lotus-detail-panel{padding:18px}}
 @media(max-width:450px){.lotus-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lotus-shelf-card h3{font-size:20px}.lotus-art{min-height:310px}.lotus-stage{scale:.75}.lotus-film{scale:.75}.lotus-hero-top,.lotus-hero-bottom{font-size:8px;padding:10px}.lotus-mood-tile{padding:14px;min-height:160px}.lotus-mood-tile h3{font-size:24px}.lotus-stat{padding:14px;min-height:110px}.lotus-stat strong{font-size:38px}.lotus-wordmark{font-size:24px}.lotus-nav-actions .lotus-button{padding:8px 10px}.lotus-nav-links{gap:16px}.lotus-footer{flex-wrap:wrap}}
+
+.lotus-progress-ring{width:180px;height:180px;border-radius:50%;padding:14px;margin:24px auto;display:grid;place-items:center}
+.lotus-progress-ring>div{width:100%;height:100%;border-radius:50%;background:var(--card);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.lotus-progress-ring strong{font:400 45px/1 var(--display)}.lotus-progress-ring span{font:11px var(--font-geist-mono),monospace;color:var(--muted);margin-top:8px}
+.lotus-mood-tile[aria-current="page"]{outline:3px solid var(--accent);outline-offset:3px}
+.lotus-insight .lotus-kicker{color:var(--accent);display:block;margin-bottom:12px}
+.lotus-nav-links{gap:clamp(10px,2vw,24px)}
+.lotus-form fieldset>div{flex-wrap:wrap}.lotus-form fieldset>div>div:last-child{flex:1 1 210px;min-width:0}.lotus-form input[type=file]{max-width:100%}
+.lotus-form input[type=checkbox]{border-radius:2px}
+@media(max-width:450px){.lotus-nav-links{gap:14px}.lotus-nav-links a{font-size:12px}.lotus-progress-ring{width:150px;height:150px}}
+@media(prefers-reduced-motion:reduce){.lotus-book,.lotus-shelf-card,.lotus-mood-tile,.lotus-button{transition:none!important}.lotus-art:hover .lotus-book{transform:translate(var(--x),var(--y)) rotateZ(var(--r)) rotateY(-18deg) rotateX(10deg)}}
