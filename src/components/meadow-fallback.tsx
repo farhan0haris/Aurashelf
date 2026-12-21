@@ -9,7 +9,8 @@ export function MeadowFallback(){
   const canvas=ref.current;if(!canvas)return;
   const ctx=canvas.getContext("2d",{alpha:false});if(!ctx)return;
   const c=ctx;
-  let w=1,h=1,raf=0,last=-Infinity,epoch=performance.now(),px=-1000,py=-1000;
+  const epoch=performance.now();
+  let w=1,h=1,raf=0,last=-Infinity,px=-1000,py=-1000;
   const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
   const random=(n:number)=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
   type Plant={x:number;y:number;s:number;ht:number;phase:number;kind:number;tone:number};
