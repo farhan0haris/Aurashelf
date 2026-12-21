@@ -429,3 +429,58 @@ body {font-family:var(--font-geist-sans),Arial,sans-serif;}
 .lotus-form input[type=checkbox]{border-radius:2px}
 @media(max-width:450px){.lotus-nav-links{gap:14px}.lotus-nav-links a{font-size:12px}.lotus-progress-ring{width:150px;height:150px}}
 @media(prefers-reduced-motion:reduce){.lotus-book,.lotus-shelf-card,.lotus-mood-tile,.lotus-button{transition:none!important}.lotus-art:hover .lotus-book{transform:translate(var(--x),var(--y)) rotateZ(var(--r)) rotateY(-18deg) rotateX(10deg)}}
+
+/* LOTUS / second edition: sculpted type, botanical controls and library furniture. */
+:root{--display:var(--font-lotus-display),Georgia,serif;--action-bg:#0A3323;--action-ink:#F7F4D5;--action-edge:#839958}
+.dark{--action-bg:#D3968C;--action-ink:#0A3323;--action-edge:#839958}
+.lotus-hero h1,.lotus-page-heading h1,.lotus-detail h1,.lotus-form h1{font-weight:600;letter-spacing:-.045em}
+.lotus-hero h1{font-size:clamp(60px,8vw,118px);line-height:.83}
+.lotus-hero h1 em{font-weight:500}
+.lotus-wordmark{font-size:34px;font-weight:700}
+.lotus-button,.lotus-secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:11px 20px;border:1px solid var(--action-edge);border-radius:18px 3px 18px 3px;font-size:12px;font-weight:750;letter-spacing:.015em;transition:transform .18s,background-color .18s,box-shadow .18s;max-width:100%;cursor:pointer;text-align:center}
+.lotus-button{background:var(--action-bg);color:var(--action-ink);box-shadow:3px 3px 0 var(--action-edge)}
+.lotus-secondary{background:var(--card);color:var(--foreground);border-color:var(--border)}
+.lotus-button:hover,.lotus-secondary:hover{transform:translateY(-2px);box-shadow:3px 5px 0 var(--action-edge)}
+.lotus-button:disabled,.lotus-secondary:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.lotus-danger{color:#a83242}.dark .lotus-danger{color:#ffb0a7}
+.lotus-nav{border-bottom:2px solid var(--border)}
+.lotus-nav-links a{font-weight:700}
+.lotus-page-heading{padding:24px 0 28px;align-items:center}
+.lotus-page-heading h1{font-size:clamp(48px,6.8vw,94px);max-width:900px}
+.lotus-page-heading .lotus-kicker{display:block;margin-bottom:8px}
+.lotus-shelf-workspace{display:grid;grid-template-columns:minmax(220px,260px) minmax(0,1fr);gap:24px;align-items:start}
+.lotus-shelf-workspace .lotus-toolbar{position:sticky;top:104px;display:flex;flex-direction:column;border-radius:0 22px 0 22px}
+.lotus-shelf-workspace .lotus-toolbar>div,.lotus-shelf-workspace .lotus-toolbar form{display:flex;flex-direction:column;align-items:stretch}
+.lotus-shelf-workspace .lotus-toolbar select{width:100%}
+.lotus-shelf-workspace .lotus-toolbar span.ml-auto{margin-left:0;display:block}
+.lotus-shelf-content{min-width:0}
+.lotus-shelf-workspace .lotus-shelf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lotus-shelf-card{background:transparent;border:0;padding:0 0 14px;gap:12px;border-bottom:5px solid var(--moss);box-shadow:0 8px 0 var(--soft)}
+.lotus-shelf-card .lotus-cover-frame{border-radius:3px 12px 12px 3px;box-shadow:5px 4px 0 var(--border),9px 7px 0 var(--soft);margin:0 9px 0 0}
+.lotus-shelf-card h3{font-size:28px;font-weight:600}
+.lotus-shelf-card:hover{box-shadow:0 12px 0 var(--soft)}
+.lotus-dashboard-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lotus-stat:first-child{grid-column:span 2}
+.lotus-stat:nth-child(6){grid-column:span 2}
+.lotus-stat{border-radius:0 24px 0 0;min-height:150px}
+.lotus-stat strong{font-size:64px;font-weight:600}
+.lotus-insight{border-radius:0 24px 0 24px}
+.lotus-insight h2,.lotus-recent-title{font-weight:600;font-size:40px}
+.lotus-form{max-width:1100px}
+.lotus-form .lotus-form-panel{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:clamp(18px,4vw,46px);border-radius:0 24px 0 24px}
+.lotus-form-panel>div:first-child,.lotus-form-panel>fieldset,.lotus-form-panel>div:nth-last-child(3),.lotus-form-panel>label,.lotus-form-panel>div:last-child{grid-column:1/-1}
+.lotus-form-panel>div:nth-child(3),.lotus-form-panel>div:nth-child(4){grid-column:1/-1}
+.lotus-form label,.lotus-form legend{font-weight:700}
+.lotus-form input:not([type=checkbox]):not([type=hidden]),.lotus-form select,.lotus-form textarea{border-radius:0 12px 0 12px;min-height:44px}
+.lotus-form-panel button[aria-pressed]{border-radius:18px 3px 18px 3px}
+.lotus-form-panel button[aria-pressed=true]{background:var(--soft)}
+.lotus-detail .lotus-detail-panel{border-radius:0 30px 0 30px;display:grid;grid-template-columns:minmax(170px,280px) minmax(0,1fr);gap:clamp(20px,5vw,65px)}
+.lotus-detail .lotus-detail-panel>div:first-child{max-width:100%}
+.lotus-empty{border:1px dashed var(--border);border-radius:0 35px 0 35px;background:var(--card);padding:clamp(35px,7vw,90px) 20px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.lotus-empty h2{font:600 clamp(30px,5vw,50px)/1 var(--display)}
+.lotus-mood-tile{border-radius:0 36px 0 36px}
+.lotus-mood-tile h3{font-size:36px;font-weight:600}
+.lotus-home .lotus-mood-tile:nth-child(4n+3){background:var(--card);color:var(--foreground)}
+@media(max-width:1100px){.lotus-shelf-workspace .lotus-shelf-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:780px){.lotus-shelf-workspace{grid-template-columns:1fr}.lotus-shelf-workspace .lotus-toolbar{position:static}.lotus-shelf-workspace .lotus-toolbar>div,.lotus-shelf-workspace .lotus-toolbar form{flex-direction:row;flex-wrap:wrap}.lotus-shelf-workspace .lotus-toolbar select{width:auto;max-width:100%}.lotus-dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lotus-form .lotus-form-panel,.lotus-detail .lotus-detail-panel{grid-template-columns:1fr}.lotus-form-panel>*{grid-column:1!important}.lotus-detail .lotus-detail-panel>div:first-child{max-width:220px}.lotus-hero h1{font-size:clamp(62px,12vw,95px)}}
+@media(max-width:480px){.lotus-shelf-workspace .lotus-shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lotus-shelf-card h3{font-size:23px}.lotus-stat strong{font-size:48px}.lotus-nav-actions .lotus-button{padding:7px 10px;min-height:38px}.lotus-wordmark{font-size:27px}}

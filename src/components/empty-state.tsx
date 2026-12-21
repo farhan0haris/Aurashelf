@@ -12,7 +12,7 @@ export function EmptyState({
   actionLabel?: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 rounded-3xl border border-dashed border-border bg-card/50 px-6 py-20 text-center">
+    <div className="lotus-empty">
       <span className="text-4xl" aria-hidden="true">
         {icon}
       </span>
@@ -21,7 +21,7 @@ export function EmptyState({
       {href && actionLabel && (
         <a
           href={href}
-          className="mt-2 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-sm font-medium text-background transition-opacity hover:opacity-85"
+          className="lotus-button"
         >
           {actionLabel}
         </a>

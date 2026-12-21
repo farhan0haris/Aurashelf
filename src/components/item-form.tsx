@@ -305,14 +305,14 @@ export function ItemForm({ item, title, subtitle }: ItemFormProps) {
         <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={item ? `/shelf/${item.id}` : "/shelf"}
-            className="text-center text-sm text-muted hover:text-foreground"
+            className="lotus-secondary"
           >
             Cancel
           </Link>
           <button
             type="submit"
             disabled={pending}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-medium text-background transition-opacity hover:opacity-85 disabled:cursor-not-allowed disabled:opacity-50"
+            className="lotus-button"
           >
             {pending
               ? "Saving…"
