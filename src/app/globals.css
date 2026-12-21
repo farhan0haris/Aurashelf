@@ -566,24 +566,49 @@ body {font-family:var(--font-geist-sans),Arial,sans-serif;}
 @media(max-width:480px){.lotus-hero h1{font-size:clamp(64px,13vw,88px)}.lotus-art{min-height:320px}.mood-river{grid-template-columns:1fr}.river-mood:nth-child(even){transform:none}.river-mood{padding:15px 0}.river-words strong{font-size:36px}.lotus-main{padding-inline:18px}.lotus-filter-tabs{gap:5px 15px}.lotus-nav-actions .lotus-button{padding-inline:12px}.journal-total>strong{font-size:138px}}
 @media(prefers-reduced-motion:reduce){.river-mood,.river-symbol,.river-arrow,.lotus-meter>div,.lotus-button,.lotus-secondary,.lotus-book{transition:none!important}.river-mood:hover .river-symbol,.river-mood[aria-current=page] .river-symbol{transform:none}.lotus-home .lotus-art,.lotus-home .lotus-hero-copy{animation:none!important}}
 
-/* River at dusk: neutral charcoal foundation, muted blue/moss support, rose accents. */
+/* Moonlight: a quiet ink-and-ivory edition, not an inverted garden. */
 :root{color-scheme:light}
-:root.dark{color-scheme:dark;--background:#191c20;--foreground:#F7F4D5;--card:#252a30;--card-foreground:#F7F4D5;--muted:#babdb6;--border:#41464b;--soft:#30383e;--accent:#D3968C;--moss:#a0b47a;--action-bg:#D3968C;--action-ink:#191c20;--action-edge:#D3968C}
+:root.dark{
+  color-scheme:dark;
+  --background:#141316;--foreground:#f5eddf;--card:#201e23;--card-foreground:#f5eddf;
+  --muted:#b7afb3;--border:#403940;--soft:#2b272e;
+  --accent:#e3afa6;--moss:#a9b68c;--rose:#D3968C;--pond:#105666;
+  --action-bg:#ead8c4;--action-ink:#211b21;--action-edge:#ead8c4;
+}
 .dark body{background:var(--background);color:var(--foreground)}
 .dark .lotus-nav{background:color-mix(in srgb,var(--background) 94%,transparent)}
-.dark .lotus-art{background:radial-gradient(ellipse at 70% 24%,#D3968C42,transparent 45%),radial-gradient(ellipse at 15% 80%,#105666,transparent 65%),#242c37;box-shadow:0 25px 65px #0005}
-.dark .pond-leaf{background:radial-gradient(ellipse at 40% 30%,#839958,#3e5955);box-shadow:0 14px 24px #111820}
-.dark .pond-ripple{border-color:#a0b47a55}
-.dark .lotus-film{background:#105666;border-color:#D3968C;box-shadow:7px 10px 0 #141b24,0 15px 22px #0005}
-.dark .lotus-film i{background:#191c20}
-.dark .river-mood-1 .river-symbol,.dark .river-mood-6 .river-symbol{background:#F7F4D5;color:#30383e}
-.dark .river-mood-3 .river-symbol,.dark .river-mood-7 .river-symbol{background:#105666;color:#F7F4D5}
-.dark .lotus-meter>div{background:linear-gradient(90deg,#839958,#69a1ad)}
+.dark .lotus-main{position:relative;isolation:isolate}
+.dark .lotus-main::before{content:"";position:absolute;z-index:-1;pointer-events:none;inset:0 0 auto;height:760px;background:radial-gradient(ellipse at 85% 4%,#10566630,transparent 45%),radial-gradient(ellipse at 8% 32%,#D3968C14,transparent 48%)}
+.dark .lotus-art{background:radial-gradient(ellipse at 72% 20%,#D3968C58,transparent 44%),radial-gradient(ellipse at 14% 78%,#10566690,transparent 55%),#201b28;box-shadow:0 20px 65px #0006}
+.dark .pond-leaf{background:radial-gradient(ellipse at 40% 30%,#839958aa,#384345);box-shadow:0 14px 24px #111217}
+.dark .pond-ripple{border-color:#D3968C50}
+.dark .lotus-film{background:#234c56;border-color:#c0a7a0;box-shadow:7px 10px 0 #15131b,0 15px 22px #0005}
+.dark .lotus-film i{background:#17151b}
+.dark .lotus-book-front{box-shadow:0 16px 27px #0007}
+.dark .river-mood{--mood-ink:#e3afa6;--mood-wash:#D3968C;transition:color .35s var(--ease-flow),border-color .35s}
+.dark .river-mood-0,.dark .river-mood-6{--mood-ink:#c0cda1;--mood-wash:#839958}
+.dark .river-mood-1,.dark .river-mood-5{--mood-ink:#f1dec1;--mood-wash:#F7F4D5}
+.dark .river-mood-3,.dark .river-mood-7{--mood-ink:#9acbd1;--mood-wash:#105666}
+.dark .river-mood .river-symbol{background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--mood-wash) 19%,transparent),transparent 75%);color:var(--mood-ink);border:1px solid color-mix(in srgb,var(--mood-ink) 37%,transparent);box-shadow:inset 0 0 20px color-mix(in srgb,var(--mood-wash) 6%,transparent)}
+.dark .river-mood:hover,.dark .river-mood[aria-current=page]{color:var(--mood-ink);border-bottom-color:var(--mood-ink)}
+.dark .river-mood[aria-current=page] .river-symbol{background:color-mix(in srgb,var(--mood-wash) 21%,var(--background))}
+.dark .river-mood:hover .river-symbol{box-shadow:0 0 24px color-mix(in srgb,var(--mood-wash) 11%,transparent)}
+.dark .river-words small,.dark .river-index{color:var(--muted)}
+.dark .lotus-kicker{color:#b7afb3}
+.dark .lotus-hero h1 em,.dark .lotus-section-heading h2 em,.dark .lotus-end h2 em,.dark .lotus-journal-band h2 em{color:var(--accent)}
+.dark .lotus-meter>div{background:linear-gradient(90deg,#105666,#9acbd1)}
 .dark .journal-total>strong{color:var(--foreground)}
 .dark .lotus-insight h2,.dark .lotus-recent-title{color:var(--foreground)}
 .dark .lotus-button,.dark .lotus-journal-band .lotus-button{background:var(--action-bg);color:var(--action-ink);border-color:var(--action-edge)}
+.dark .lotus-button:hover{background:#e3afa6;border-color:#e3afa6}
+.dark .lotus-secondary{border-color:#61545e}
 .dark select option{background:var(--card);color:var(--foreground)}
-.dark .lotus-form-panel button[aria-pressed=true]{background:#30383e;border-color:var(--accent)}
+.dark .lotus-form-panel button[aria-pressed=true]{background:#302730;border-color:var(--accent)}
+.dark .lotus-detail .lotus-notes{border-left-color:var(--accent)}
+.dark .lotus-progress-ring>div{background:var(--background)}
+.dark .lotus-progress-ring{--moss:#D3968C}
+.dark .lotus-shelf-card .lotus-cover-frame{box-shadow:4px 5px 0 #39323b}
+.dark .lotus-empty>span:first-child{filter:saturate(.65)}
 .lotus-theme-toggle{position:relative;display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--border);border-radius:50%;color:var(--foreground);cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
 .lotus-theme-toggle:hover{background:var(--soft);border-color:var(--accent);color:var(--accent)}
 .lotus-theme-toggle svg{width:20px;height:20px;grid-area:1/1;transition:opacity .25s,transform .35s var(--ease-flow)}
