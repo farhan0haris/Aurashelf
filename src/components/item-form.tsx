@@ -90,7 +90,7 @@ export function ItemForm({ item, title, subtitle }: ItemFormProps) {
         </div>
       )}
 
-      <div className="lotus-form-panel flex flex-col gap-6 border border-border bg-card p-5 sm:p-8">
+      <div className="lotus-form-panel">
         <div className="flex flex-col gap-2">
           <label className="text-sm font-medium" htmlFor="title">
             Title <span className="text-red-500">*</span>

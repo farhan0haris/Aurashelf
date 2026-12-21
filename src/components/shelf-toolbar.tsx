@@ -91,7 +91,7 @@ export function ShelfToolbar({ initial }: ToolbarProps) {
     q || type || genre || mood || rating || status || favorite || sort !== "recent";
 
   return (
-    <div className="lotus-toolbar flex flex-col gap-4">
+    <div className="lotus-toolbar flex flex-col gap-4"><span className="lotus-kicker">REFINE YOUR COLLECTION</span>
       <form
         onSubmit={onSubmit}
         role="search"

@@ -47,7 +47,7 @@ export default function ShelfPage(props: PageProps<"/shelf">) {
   if(!ready)return <LibraryLoading/>;
   return (
     <div className="animate-fade-up flex flex-col gap-6">
-      <header className="lotus-page-heading"><div><span className="lotus-kicker">02 / THE COLLECTION</span><h1>Stories on your shelf.</h1><p>Keep what resonates, rediscover what you love.</p></div><Link href="/shelf/new" className="lotus-button">New story +</Link></header><nav aria-label="Quick mood filters" className="flex flex-wrap gap-2"><Link href="/shelf" className="border border-border px-3 py-2 text-sm">All moods</Link>{MOODS.map(m=><Link key={m.value} href={"/shelf?mood="+m.value} aria-current={filters.mood===m.value?"page":undefined} className={"border border-border px-3 py-2 text-sm "+(filters.mood===m.value?"bg-foreground text-background":"bg-card")}>{m.emoji} {m.label}</Link>)}</nav>
+      <header className="lotus-page-heading"><div><span className="lotus-kicker">02 / THE COLLECTION</span><h1>Stories on your shelf.</h1><p>Keep what resonates, rediscover what you love.</p></div><Link href="/shelf/new" className="lotus-button">New story +</Link></header><nav aria-label="Quick mood filters" className="lotus-filter-tabs"><Link href="/shelf" aria-current={!filters.mood?"page":undefined}>All moods</Link>{MOODS.map(m=><Link key={m.value} href={"/shelf?mood="+m.value} aria-current={filters.mood===m.value?"page":undefined} >{m.emoji} {m.label}</Link>)}</nav>
 
       <div className="lotus-shelf-workspace"><ShelfToolbar key={JSON.stringify(filters)} initial={filters} /><div className="lotus-shelf-content flex flex-col gap-5">
 
