@@ -23,7 +23,8 @@ export function SiteMeadow(){
   const reduced=useSyncExternalStore(subscribeMotion,readMotion,serverMotion);
   return <div className="site-meadow" aria-hidden="true">
     <MeadowFallback/>
-    {!reduced&&<Meadow flowers={2.3} grass={3} horizon={57} seed={7} voxelSize={8} depthBlur={2} haze={4} hover={3} wind={4} speed={4} cloudSpeed={2} sky={{top:"#E2B7AE",horizon:"#F7D4B8",glow:"#F7E6B0"}} day={{cycle:false,time:dark?0:18,length:120}}/>}
+    {!reduced&&<Meadow flowers={4} grass={3.5} horizon={57} seed={7} voxelSize={8} depthBlur={2} haze={4} hover={8} wind={10} speed={9} cloudSpeed={8} sky={{top:"#E2B7AE",horizon:"#F7D4B8",glow:"#F7E6B0"}} day={{cycle:false,time:dark?0:18,length:120}}/>}
+    <div className="meadow-drift" />
     <div className="site-meadow-veil"/>
   </div>;
 }

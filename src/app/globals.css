@@ -652,3 +652,33 @@ body:has(.lotus-home) .site-meadow-veil{background:linear-gradient(90deg,rgba(24
 .lotus-page-heading p,.river-words small,.lotus-kicker,.river-index{color:var(--foreground)}
 .lotus-home .lotus-hero-copy>p{color:var(--foreground)}
 @media(max-width:780px){.site-meadow-veil,body:has(.lotus-home) .site-meadow-veil{background:rgba(247,244,213,.72)}.dark .site-meadow-veil,.dark body:has(.lotus-home) .site-meadow-veil{background:rgba(20,19,22,.68)}}
+
+/* LOTUS Glass: one continuous frosted reading surface per page. */
+:root{--glass:rgba(250,246,225,.76);--glass-strong:rgba(250,246,225,.88);--glass-edge:rgba(255,255,255,.56);--glass-shadow:rgba(40,53,39,.13);--glass-ink:#153329}
+:root.dark{--glass:rgba(23,22,34,.76);--glass-strong:rgba(28,26,40,.88);--glass-edge:rgba(245,237,223,.15);--glass-shadow:rgba(0,0,0,.27);--glass-ink:#f5eddf}
+.site-meadow-veil,body:has(.lotus-home) .site-meadow-veil{background:rgba(247,244,213,.10)}
+.dark .site-meadow-veil,.dark body:has(.lotus-home) .site-meadow-veil{background:rgba(20,19,22,.12)}
+.meadow-drift{position:absolute;inset:-20%;opacity:1!important;pointer-events:none;background:radial-gradient(ellipse at 20% 38%,#f7f4d51c,transparent 38%),radial-gradient(ellipse at 75% 60%,#d3968c20,transparent 36%);animation:meadow-drift 13s ease-in-out infinite alternate}
+.dark .meadow-drift{background:radial-gradient(ellipse at 20% 38%,#9acbd122,transparent 38%),radial-gradient(ellipse at 75% 60%,#d3968c22,transparent 36%)}
+@keyframes meadow-drift{from{transform:translate3d(-5%,1%,0)}to{transform:translate3d(7%,-4%,0)}}
+.lotus-main{width:min(1380px,calc(100% - 64px));max-width:1380px;margin:24px auto 28px;padding:clamp(24px,4.5vw,64px);background:var(--glass);border:1px solid var(--glass-edge);border-radius:32px;box-shadow:0 16px 60px var(--glass-shadow),inset 0 1px 0 var(--glass-edge);-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%);color:var(--glass-ink)}
+/* Keep the meadow exposed on the home hero's right; frost content, not the scenery. */
+.lotus-main:has(.lotus-home){background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:0}
+.lotus-home{gap:clamp(24px,5vw,64px)}
+.lotus-hero{gap:20px;padding:clamp(18px,3vw,40px)}
+.lotus-hero-copy,.lotus-home .lotus-mood-section,.lotus-home .lotus-journal-band,.lotus-home .lotus-end{background:var(--glass);border:1px solid var(--glass-edge);border-radius:30px;padding:clamp(20px,4vw,48px);box-shadow:0 12px 40px var(--glass-shadow);-webkit-backdrop-filter:blur(12px) saturate(115%);backdrop-filter:blur(12px) saturate(115%)}
+.lotus-hero-copy h1{font-size:clamp(52px,7.2vw,105px)}
+.lotus-hero-top,.lotus-hero-bottom{background:var(--glass-strong);border:0;border-radius:999px;padding:12px 20px;color:var(--glass-ink);width:fit-content;gap:20px}
+.lotus-hero-bottom{justify-self:end}
+.meadow-hero-window span{background:var(--glass-strong);backdrop-filter:blur(8px)}
+.lotus-nav,.dark .lotus-nav{background:var(--glass-strong);border-bottom:1px solid var(--glass-edge);-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%)}
+.lotus-footer{background:var(--glass-strong);border-top:1px solid var(--glass-edge);color:var(--glass-ink);backdrop-filter:blur(12px)}
+.lotus-main .lotus-insight,.lotus-main .lotus-form-panel,.lotus-main .lotus-detail-panel,.lotus-main .lotus-toolbar,.lotus-main .lotus-empty{background:transparent;border-color:transparent;box-shadow:none}
+.lotus-main .lotus-secondary,.lotus-theme-toggle{background:color-mix(in srgb,var(--glass-strong) 70%,transparent);border:1px solid var(--glass-edge)}
+.lotus-main .lotus-button{box-shadow:0 4px 14px var(--glass-shadow)}
+.lotus-main input:not([type=checkbox]):not([type=hidden]),.lotus-main select,.lotus-main textarea{background:color-mix(in srgb,var(--glass-strong) 45%,transparent);border-color:var(--border)}
+.lotus-main input:focus-visible,.lotus-main select:focus-visible,.lotus-main textarea:focus-visible,.lotus-main button:focus-visible,.lotus-main a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.lotus-main .river-mood{border-bottom-color:transparent}
+.lotus-main .river-mood[aria-current=page]{border-bottom-color:var(--accent)}
+@media(max-width:780px){.lotus-main{width:calc(100% - 24px);margin:14px auto;padding:20px;border-radius:24px}.lotus-main:has(.lotus-home){padding:0}.lotus-hero{padding:0}.lotus-hero-top,.lotus-hero-bottom{font-size:9px;max-width:100%;flex-wrap:wrap}.meadow-hero-window{min-height:240px}.lotus-home .lotus-journal-band,.lotus-home .lotus-mood-section,.lotus-home .lotus-end{padding:22px}.site-meadow-veil,body:has(.lotus-home) .site-meadow-veil{background:rgba(247,244,213,.09)}.dark .site-meadow-veil,.dark body:has(.lotus-home) .site-meadow-veil{background:rgba(20,19,22,.10)}}
+@media(prefers-reduced-motion:reduce){.meadow-drift{animation:none}}

@@ -644,7 +644,7 @@ void main() {
         float s = sin(uTime * 0.7 - r.x * 0.32 - r.y * 0.04);
         float gust = s > 0.0 ? s * s * s : 0.0;
         float sway = sin(uTime * 2.1 + r.x * 3.7 + r.y * 2.9);
-        float lean = uWind * (0.11 * gust + 0.022 * sway);
+        float lean = uWind * (0.24 * gust + 0.10 * sway + 0.08 * sin(uTime * 1.4 - r.x * 0.7 + r.y * 0.15));
         // The pointer's lean, read from the spring grid at the voxel's
         // place on screen: the grid does the lag and the wobble.
         vec4 rc = projectionMatrix * viewMatrix * vec4(r.x, h, r.y, 1.0);
@@ -1312,7 +1312,7 @@ export default function MeadowBlush(props: MeadowBlushProps) {
             raf = requestAnimationFrame(frame)
             if (now - lastDraw < 1000 / 30 - 2) return
             lastDraw = now
-            const dt = last < 0 ? 0 : Math.min(0.05, (now - last) / 1000)
+            const dt = last < 0 ? 0 : Math.min(0.15, (now - last) / 1000)
             last = now
             if (!visible || document.hidden || W < 2 || H < 2) return
             const p = propsRef.current
@@ -1340,7 +1340,7 @@ export default function MeadowBlush(props: MeadowBlushProps) {
                 time += (dt * clamp(p.speed, 0, 10)) / 5
                 clock += dt
                 const dir = p.cloudDirection === "left" ? -1 : 1
-                cloudShift += dir * clamp(p.cloudSpeed, 0, 10) * 0.006 * 2 * built.cloudHalf * dt
+                cloudShift += dir * clamp(p.cloudSpeed, 0, 10) * 0.014 * 2 * built.cloudHalf * dt
             }
             const dp = p.day
             if (dp.time !== lastTime) {
