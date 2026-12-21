@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useActionState } from "react";
 import Link from "next/link";
 import type { FormResult } from "@/actions";
@@ -22,8 +22,9 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
   const [state, formAction, pending] = useActionState(action, null);
   const [type, setType] = useState<ItemType>(item?.type ?? "book");
   const [rating, setRating] = useState<number>(item?.rating ?? 0);
-  const [coverUrl, setCoverUrl] = useState(item?.coverUrl ?? "");
-  const [hasFile, setHasFile] = useState(false);
+  const [coverUrl, setCoverUrl] = useState(item?.coverUrl?.startsWith("/covers/") ? "" : item?.coverUrl ?? "");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const hasFile = selectedFile !== null;
   const [preview, setPreview] = useState<string | null>(
     typeof item?.coverUrl === "string" && item.coverUrl.startsWith("/")
       ? item.coverUrl
@@ -33,17 +34,24 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
   );
   const [removeCover, setRemoveCover] = useState(false);
 
+  // Keep object URLs scoped to their selected file, and release them on replacement.
+  useEffect(() => {
+    if (!selectedFile) return;
+    const url = URL.createObjectURL(selectedFile);
+    setPreview(url);
+    return () => URL.revokeObjectURL(url);
+  }, [selectedFile]);
+
   function onFileSelected(file: File | null) {
-    setHasFile(Boolean(file));
+    setSelectedFile(file);
     if (file) {
-      setPreview(URL.createObjectURL(file));
       setRemoveCover(false);
-    } else if (item?.coverUrl) {
-      setPreview(item.coverUrl);
+    } else {
+      setPreview(coverUrl || (removeCover ? null : item?.coverUrl ?? null));
     }
   }
 
-  const showRemoveCover = Boolean(item?.coverUrl) && !hasFile && !removeCover;
+  const showRemoveCover = Boolean(item?.coverUrl) && !hasFile;
 
   return (
     <form action={formAction} className="mx-auto w-full max-w-2xl">
@@ -212,10 +220,10 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
                   disabled={hasFile}
                   onChange={(e) => {
                     setCoverUrl(e.target.value);
-                    setPreview(e.target.value || null);
-                    if (!e.target.value && item?.coverUrl) setPreview(null);
+                    setRemoveCover(false);
+                    setPreview(e.target.value || (item?.coverUrl?.startsWith("/covers/") ? item.coverUrl : null));
                   }}
-                  placeholder="https://…"
+                  placeholder={item?.coverUrl?.startsWith("/covers/") ? "Current uploaded cover retained" : "https://…"}
                   className={`${FIELD_CLASS} ${hasFile ? "opacity-50" : ""}`}
                 />
               </div>
@@ -243,7 +251,7 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
                     onChange={(e) => {
                       setRemoveCover(e.target.checked);
                       if (e.target.checked) setPreview(null);
-                      else if (item?.coverUrl) setPreview(item.coverUrl);
+                      else setPreview(coverUrl || item?.coverUrl || null);
                     }}
                     className="h-4 w-4 rounded border-border accent-[var(--accent)]"
                   />

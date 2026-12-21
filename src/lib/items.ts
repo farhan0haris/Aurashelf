@@ -94,11 +94,11 @@ export function getItems(filters: ShelfFilters = {}): ShelfItem[] {
 
   const orderBy =
     filters.sort === "oldest"
-      ? "createdAt ASC"
+      ? "createdAt ASC, id ASC"
       : filters.sort === "rating"
-        ? "rating DESC NULLS LAST, title ASC"
+        ? "rating DESC NULLS LAST, title COLLATE NOCASE ASC, id ASC"
         : filters.sort === "title"
-          ? "title COLLATE NOCASE ASC"
+          ? "title COLLATE NOCASE ASC, id ASC"
           : "createdAt DESC, id DESC";
 
   const rows = db
@@ -210,5 +210,7 @@ export function countAll(): number {
 }
 
 export function getRecent(limit = 6): ShelfItem[] {
-  return getItems({ sort: "recent" }).slice(0, limit);
+  const safeLimit = Number.isFinite(limit) ? Math.max(0, Math.floor(limit)) : 6;
+  const rows = getDb().prepare("SELECT * FROM items ORDER BY createdAt DESC, id DESC LIMIT ?").all(safeLimit);
+  return rows.map(row => toItem(row as Record<string, unknown>));
 }

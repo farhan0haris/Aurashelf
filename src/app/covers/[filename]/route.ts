@@ -22,11 +22,17 @@ export async function GET(
     return new NextResponse("Not found", { status: 404 });
   }
   const ext = path.extname(filename).replace(".", "").toLowerCase();
-  const body = fs.readFileSync(filePath);
+  let body: Uint8Array;
+  try {
+    body = new Uint8Array(fs.readFileSync(filePath));
+  } catch {
+    return new NextResponse("Not found", { status: 404 });
+  }
   return new NextResponse(body, {
     headers: {
       "Content-Type": MIME[ext] ?? "application/octet-stream",
-      "Cache-Control": "public, max-age=31536000, immutable",
+      "Cache-Control": "private, max-age=3600",
+      "X-Content-Type-Options": "nosniff",
     },
   });
 }

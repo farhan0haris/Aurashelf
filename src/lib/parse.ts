@@ -15,14 +15,19 @@ export type ParseResult =
   | { error: string };
 
 export function parseInput(formData: FormData): ParseResult {
-  const title = (formData.get("title") as string)?.trim() ?? "";
+  // FormData can contain File values even in fields intended to be strings.
+  const text = (name: string): string => {
+    const value = formData.get(name);
+    return typeof value === "string" ? value.trim() : "";
+  };
+  const title = text("title");
   const type = formData.get("type") as ItemType;
-  const genre = (formData.get("genre") as string)?.trim() || null;
-  const mood = (formData.get("mood") as string)?.trim() || null;
-  const ratingRaw = formData.get("rating") as string;
+  const genre = text("genre") || null;
+  const mood = text("mood") || null;
+  const ratingRaw = text("rating");
   const status = (formData.get("status") as Status) || "want";
-  const notes = (formData.get("notes") as string)?.trim() || null;
-  const coverUrlRaw = (formData.get("coverUrl") as string)?.trim() || null;
+  const notes = text("notes") || null;
+  const coverUrlRaw = text("coverUrl") || null;
   const favorite = formData.get("favorite") === "on";
 
   if (!title) return { error: "Title is required." };
@@ -46,6 +51,7 @@ export function parseInput(formData: FormData): ParseResult {
 
   let coverUrl: string | null = null;
   if (coverUrlRaw) {
+    if (coverUrlRaw.length > 2048) return { error: "Cover URL is too long." };
     try {
       const url = new URL(coverUrlRaw);
       if (url.protocol !== "http:" && url.protocol !== "https:")

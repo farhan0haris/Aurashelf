@@ -4,8 +4,9 @@ A minimal, aesthetic web app for tracking **books and movies by mood**.
 
 Build your own personal shelf — add items, rate them, track their status, mark
 favorites, and filter your library by mood, genre, type, rating, or status.
-Everything is stored locally in a single SQLite file, so there are no accounts
-to create and no external services to configure.
+Library metadata is stored in SQLite and uploaded covers on local disk. No account or external API is required.
+
+> **Local, single-user application.** AuraShelf has no authentication or user isolation. Do not expose it on the public internet without adding access controls and persistent storage. Ephemeral serverless deployments are not suitable for durable SQLite data.
 
 ## Features
 
@@ -26,7 +27,7 @@ to create and no external services to configure.
 
 - [Next.js 16](https://nextjs.org) (App Router, TypeScript, Tailwind CSS v4)
 - [better-sqlite3](https://github.com/WiseLibs/better-sqlite3) for storage
-- Zero external dependencies at runtime — no Supabase, no keys
+- No external API or hosted database required
 
 ## Getting started
 
@@ -36,6 +37,8 @@ Requirements: **Node.js 20.9+** (tested on Node 24).
 npm install
 npm run dev
 ```
+
+Run `npm run lint` and `npm run build` before releasing changes.
 
 Open http://localhost:3000. The database file (`data/aurashelf.db`) and any
 uploaded cover images (`data/covers/`) are created automatically on first use.
@@ -70,9 +73,7 @@ src/
 
 ## Data
 
-All data lives in `data/` (gitignored). Delete `data/aurashelf.db` to start
-fresh. Covers uploaded from your device are stored in `data/covers/` and served
-at `/covers/…`.
+All data lives in `data/` (gitignored). Uploaded covers are stored in `data/covers/` and served at `/covers/…`. To back up your shelf, stop the app and copy the entire `data/` directory, including any SQLite WAL/SHM files and covers. To reset the library, stop the app and move the entire directory to a safe backup location before restarting. Remote cover URLs are loaded by the browser and may contact third-party servers.
 
 ## License
 

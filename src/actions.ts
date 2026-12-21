@@ -21,9 +21,9 @@ export async function createItemAction(
   const parsed = parseInput(formData);
   if ("error" in parsed) return { error: parsed.error };
 
-  const coverFile = formData.get("coverFile") as File | null;
+  const coverFile = formData.get("coverFile");
   let savedCover: string | null = null;
-  if (coverFile && coverFile.size > 0) {
+  if (coverFile instanceof File && coverFile.size > 0) {
     try {
       savedCover = await saveCover(coverFile);
     } catch (e) {
@@ -31,10 +31,13 @@ export async function createItemAction(
     }
   }
 
-  const item = createItem({
-    ...parsed.input,
-    coverUrl: savedCover ?? parsed.input.coverUrl,
-  });
+  let item;
+  try {
+    item = createItem({ ...parsed.input, coverUrl: savedCover ?? parsed.input.coverUrl });
+  } catch {
+    if (savedCover) deleteCover(savedCover);
+    return { error: "Could not save item. Please try again." };
+  }
   revalidatePath("/");
   revalidatePath("/dashboard");
   revalidatePath("/shelf");
@@ -52,11 +55,11 @@ export async function updateItemAction(
   const existing = getItem(id);
   if (!existing) return { error: "Item not found." };
 
-  const coverFile = formData.get("coverFile") as File | null;
+  const coverFile = formData.get("coverFile");
   const removeCover = formData.get("removeCover") === "on";
   let savedCover: string | null = null;
 
-  if (coverFile && coverFile.size > 0) {
+  if (coverFile instanceof File && coverFile.size > 0) {
     try {
       savedCover = await saveCover(coverFile);
     } catch (e) {
@@ -64,19 +67,22 @@ export async function updateItemAction(
     }
   }
 
-  let coverUrl = parsed.input.coverUrl;
-  if (savedCover) {
-    coverUrl = savedCover;
-  } else if (removeCover) {
-    coverUrl = null;
+  // An empty URL on an uploaded-cover edit means keep the existing file.
+  // Remove it only after the database update succeeds.
+  const coverUrl = savedCover ?? (removeCover ? null :
+    parsed.input.coverUrl ?? (existing.coverUrl?.startsWith("/covers/") ? existing.coverUrl : null));
+  let item;
+  try {
+    item = updateItem(id, { ...parsed.input, coverUrl });
+  } catch {
+    if (savedCover) deleteCover(savedCover);
+    return { error: "Could not update item. Please try again." };
   }
-
-  if ((savedCover || removeCover) && existing.coverUrl?.startsWith("/covers/")) {
-    deleteCover(existing.coverUrl);
+  if (!item) {
+    if (savedCover) deleteCover(savedCover);
+    return { error: "Item not found." };
   }
-
-  const item = updateItem(id, { ...parsed.input, coverUrl });
-  if (!item) return { error: "Item not found." };
+  if (existing.coverUrl !== coverUrl) deleteCover(existing.coverUrl);
   revalidatePath("/");
   revalidatePath("/dashboard");
   revalidatePath("/shelf");
