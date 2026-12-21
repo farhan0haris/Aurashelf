@@ -61,6 +61,7 @@ Open [localhost:3000](http://localhost:3000).
 
 ```bash
 npm run lint
+npm test
 npm run build
 npm start
 ```
@@ -87,7 +88,7 @@ Older SQLite data is not migrated automatically. Keep a backup of the old data d
 
 ## Credits & license
 
-The meadow concept was inspired by [Still Sunset Meadow by Originkit](https://www.originkit.dev/components/still-sunset-meadow?preset=base). The active Canvas 2D implementation is distinct from the earlier supplied Three.js renderer, which remains in the repository; verify its redistribution terms before reuse. README artwork is original illustrative SVG artwork, not captured screenshots.
+The meadow concept was inspired by [Still Sunset Meadow by Originkit](https://www.originkit.dev/components/still-sunset-meadow?preset=base). The active Canvas 2D implementation is distinct from the earlier supplied Three.js renderer, which has been removed from the current source tree and dependencies. Earlier Git history still contains that supplied component; its redistribution terms have not been independently verified. README artwork is original illustrative SVG artwork, not captured screenshots.
 
 The original project README identifies the project license as MIT.
 
@@ -98,3 +99,7 @@ The original project README identifies the project license as MIT.
 Made by [Farhan Haris](https://github.com/farhan0haris)
 
 </div>
+
+## Verification
+
+GitHub Actions runs lint, unit regression tests, a production build and Chromium browser smoke tests. The browser checks include library operations, reload persistence, themes, backup/restore and measurable canvas frame changes. See Actions for actual results; these checks do not establish performance on every device.

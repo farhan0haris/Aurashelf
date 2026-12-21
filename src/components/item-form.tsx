@@ -37,17 +37,15 @@ export function ItemForm({ item, title, subtitle }: ItemFormProps) {
   );
   const [removeCover, setRemoveCover] = useState(false);
 
-  // Keep object URLs scoped to their selected file, and release them on replacement.
+  // Release temporary previews on replacement or unmount.
   useEffect(() => {
-    if (!selectedFile) return;
-    const url = URL.createObjectURL(selectedFile);
-    setPreview(url);
-    return () => URL.revokeObjectURL(url);
-  }, [selectedFile]);
+    return () => { if(preview?.startsWith("blob:")) URL.revokeObjectURL(preview); };
+  }, [preview]);
 
   function onFileSelected(file: File | null) {
     setSelectedFile(file);
     if (file) {
+      setPreview(URL.createObjectURL(file));
       setRemoveCover(false);
     } else {
       setPreview(coverUrl || (removeCover ? null : item?.coverUrl ?? null));

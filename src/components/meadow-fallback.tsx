@@ -14,21 +14,25 @@ export function MeadowFallback(){
   const random=(n:number)=>{const v=Math.sin(n*127.1+311.7)*43758.5453;return v-Math.floor(v);};
   type Plant={x:number;y:number;s:number;ht:number;phase:number;kind:number;tone:number};
   let plants:Plant[]=[];
+  let lastTheme:boolean|undefined,lastReduced:boolean|undefined,frames=0,sampleStart=performance.now();
   function resize(){
    const d=Math.min(window.devicePixelRatio||1,1.5);w=window.innerWidth;h=window.innerHeight;
    canvas!.width=Math.round(w*d);canvas!.height=Math.round(h*d);c.setTransform(d,0,0,d,0,0);
    plants=Array.from({length:Math.min(1250,Math.round(w*1.25))},(_,i)=>{
     const z=random(i+3100);return {x:random(i+8)*w,y:h*(.53+.50*z),s:2+z*5,ht:(14+random(i+400)*40)*(.45+z*1.6),phase:random(i+90)*Math.PI*2,kind:i%11===0?1:0,tone:i%3};
    }).sort((a,b)=>a.y-b.y);
-   last=-Infinity;
+   last=-Infinity;delete canvas!.dataset.frames;
   }
   function pointer(e:PointerEvent){px=e.clientX;py=e.clientY;}
   function leave(){px=-1000;py=-1000;}
   resize();window.addEventListener("resize",resize);window.addEventListener("pointermove",pointer,{passive:true});document.documentElement.addEventListener("pointerleave",leave);
   function draw(now:number){
    raf=requestAnimationFrame(draw);if(document.hidden||now-last<1000/40-2)return;last=now;
-   const t=motion.matches?0:(now-epoch)*.001;
    const dark=document.documentElement.classList.contains("dark");
+   const reduced=motion.matches;
+   if(reduced&&lastTheme===dark&&lastReduced===reduced&&last!==-Infinity&&canvas!.dataset.frames) return;
+   lastTheme=dark;lastReduced=reduced;
+   const t=reduced?0:(now-epoch)*.001;
    const horizon=h*.53;
    const sky=c.createLinearGradient(0,0,0,horizon);
    sky.addColorStop(0,dark?"#15172c":"#d9a2b5");sky.addColorStop(.68,dark?"#3d405c":"#edb6ac");sky.addColorStop(1,dark?"#726078":"#ffdbab");
@@ -70,6 +74,8 @@ export function MeadowFallback(){
     c.globalAlpha=.3+.6*(.5+.5*Math.sin(t*2+i));c.fillStyle=dark?"#e6cba1":"#fff6c5";c.fillRect(x,y,2+i%2,2+i%2);
    }
    c.globalAlpha=1;
+   frames++;canvas!.dataset.frames=String(frames);
+   if(now-sampleStart>=1000){canvas!.dataset.fps=(frames*1000/(now-sampleStart)).toFixed(1);frames=0;sampleStart=now;}
   }
   raf=requestAnimationFrame(draw);
   return()=>{cancelAnimationFrame(raf);window.removeEventListener("resize",resize);window.removeEventListener("pointermove",pointer);document.documentElement.removeEventListener("pointerleave",leave);};
