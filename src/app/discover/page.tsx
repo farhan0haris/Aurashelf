@@ -1,17 +1,22 @@
+"use client";
 import Link from "next/link";
-import { getItems } from "@/lib/items";
+import { useLibrary, filterItems } from "@/lib/browser-library";
+import { use } from "react";
+import { LibraryLoading } from "@/components/library-loading";
 import { MOODS } from "@/lib/constants";
 import { ShelfCard } from "@/components/shelf-card";
 import { EmptyState } from "@/components/empty-state";
 
-export const dynamic = "force-dynamic";
 
-export default async function DiscoverPage({ searchParams }: {searchParams: Promise<{mood?:string;type?:string}>}) {
-  const params=await searchParams;
+
+export default function DiscoverPage({ searchParams }: {searchParams: Promise<{mood?:string;type?:string}>}) {
+  const params=use(searchParams);
+  const {items,ready}=useLibrary();
   const mood=MOODS.find(m=>m.value===params.mood);
   const type=params.type==="book"||params.type==="movie"?params.type:undefined;
-  const candidates=getItems({mood:mood?.value,type,status:"want"}).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||(b.rating??0)-(a.rating??0)||a.id-b.id);
+  const candidates=filterItems(items,{mood:mood?.value,type,status:"want"}).sort((a,b)=>Number(b.favorite)-Number(a.favorite)||(b.rating??0)-(a.rating??0)||a.id-b.id);
   const link=(m?:string,t?:string)=>{const p=new URLSearchParams();if(m)p.set("mood",m);if(t)p.set("type",t);return "/discover"+(p.size?"?"+p.toString():"");};
+  if(!ready)return <LibraryLoading/>;
   return <div className="flex flex-col gap-8">
     <header className="lotus-page-heading"><div><span className="lotus-kicker">05 / THE MOOD GARDEN</span><h1>Find your next feeling.</h1><p>Rediscover unread books and unwatched films already on your shelf. No external recommendation service needed.</p></div><Link className="lotus-button" href="/shelf">Your collection ↗</Link></header>
     <div className="lotus-mood-grid">{MOODS.map((m,i)=><Link key={m.value} href={link(m.value,type)} aria-current={mood?.value===m.value?"page":undefined} className="lotus-mood-tile"><span className="lotus-mood-num">0{i+1} /</span><span className="lotus-mood-symbol">{m.emoji}</span><h3>{m.label}</h3><span className="lotus-mood-arrow">{mood?.value===m.value?"✓":"↗"}</span></Link>)}</div>

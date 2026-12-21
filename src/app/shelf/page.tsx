@@ -1,12 +1,17 @@
+"use client";
 import Link from "next/link";
-import { getItems, type ShelfFilters } from "@/lib/items";
+import type { ShelfFilters } from "@/lib/items";
+import {use} from "react";
+import {useLibrary,filterItems} from "@/lib/browser-library";
+import {LibraryLoading} from "@/components/library-loading";
 import { ShelfToolbar } from "@/components/shelf-toolbar";
 import { ShelfCard } from "@/components/shelf-card";
 import { MOODS } from "@/lib/constants";
 import { EmptyState } from "@/components/empty-state";
 
-export default async function ShelfPage(props: PageProps<"/shelf">) {
-  const searchParams = await props.searchParams;
+export default function ShelfPage(props: PageProps<"/shelf">) {
+  const searchParams = use(props.searchParams);
+  const {items:library,ready}=useLibrary();
 
   const filters: ShelfFilters = {
     q: typeof searchParams.q === "string" ? searchParams.q : undefined,
@@ -28,7 +33,7 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
         : undefined,
   };
 
-  const items = getItems(filters);
+  const items = filterItems(library,filters);
   const hasActiveFilters =
     filters.q ||
     filters.type ||
@@ -39,6 +44,7 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
     filters.favorite ||
     (filters.sort && filters.sort !== "recent");
 
+  if(!ready)return <LibraryLoading/>;
   return (
     <div className="animate-fade-up flex flex-col gap-6">
       <header className="lotus-page-heading"><div><span className="lotus-kicker">02 / THE COLLECTION</span><h1>Stories on your shelf.</h1><p>Keep what resonates, rediscover what you love.</p></div><Link href="/shelf/new" className="lotus-button">New story +</Link></header><nav aria-label="Quick mood filters" className="flex flex-wrap gap-2"><Link href="/shelf" className="border border-border px-3 py-2 text-sm">All moods</Link>{MOODS.map(m=><Link key={m.value} href={"/shelf?mood="+m.value} aria-current={filters.mood===m.value?"page":undefined} className={"border border-border px-3 py-2 text-sm "+(filters.mood===m.value?"bg-foreground text-background":"bg-card")}>{m.emoji} {m.label}</Link>)}</nav>

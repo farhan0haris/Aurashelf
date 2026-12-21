@@ -1,7 +1,10 @@
-import type { Metadata } from "next";
+"use client";
+import {use} from "react";
+import {useLibrary} from "@/lib/browser-library";
+import {LibraryLoading} from "@/components/library-loading";
 import Link from "next/link";
-import { notFound } from "next/navigation";
-import { getItem } from "@/lib/items";
+
+
 import { moodEmoji, moodLabel, statusLabel } from "@/lib/constants";
 import { CoverArt } from "@/components/cover-art";
 import { Stars } from "@/components/rating";
@@ -9,14 +12,6 @@ import { MoodChip } from "@/components/mood";
 import { StatusChip } from "@/components/status";
 import { FavoriteButton } from "@/components/favorite-button";
 import { DeleteButton } from "@/components/delete-button";
-
-export async function generateMetadata(
-  props: PageProps<"/shelf/[id]">,
-): Promise<Metadata> {
-  const { id } = await props.params;
-  const item = getItem(Number(id));
-  return { title: item ? item.title : "Item not found" };
-}
 
 function formatDate(value: string): string {
   const date = new Date(value);
@@ -28,12 +23,14 @@ function formatDate(value: string): string {
   });
 }
 
-export default async function ItemDetailPage(
+export default function ItemDetailPage(
   props: PageProps<"/shelf/[id]">,
 ) {
-  const { id } = await props.params;
-  const item = getItem(Number(id));
-  if (!item) notFound();
+  const { id } = use(props.params);
+  const {items,ready}=useLibrary();
+  const item=items.find(i=>i.id===Number(id));
+  if(!ready)return <LibraryLoading/>;
+  if(!item)return <div className="lotus-insight"><h1>Story not found.</h1><Link className="lotus-button" href="/shelf">Return to shelf</Link></div>;
 
   return (
     <div className="lotus-detail animate-fade-up flex flex-col gap-6">

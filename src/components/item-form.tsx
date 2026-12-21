@@ -1,15 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useActionState } from "react";
+import {useRouter} from "next/navigation";
+import {saveItem,readCover} from "@/lib/browser-library";
+import {parseInput} from "@/lib/parse";
 import Link from "next/link";
-import type { FormResult } from "@/actions";
+
 import type { ShelfItem } from "@/lib/items";
 import { GENRES, MOODS, STATUSES, type ItemType } from "@/lib/constants";
 import { StarsInput } from "./rating";
 
 interface ItemFormProps {
-  action: (prev: FormResult, formData: FormData) => Promise<FormResult>;
   item?: ShelfItem;
   title: string;
   subtitle: string;
@@ -18,11 +19,13 @@ interface ItemFormProps {
 const FIELD_CLASS =
   "w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-foreground transition-colors placeholder:text-muted focus:border-accent";
 
-export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
-  const [state, formAction, pending] = useActionState(action, null);
+export function ItemForm({ item, title, subtitle }: ItemFormProps) {
+  const router=useRouter();
+  const [state,setState]=useState<{error:string}|null>(null);
+  const [pending,setPending]=useState(false);
   const [type, setType] = useState<ItemType>(item?.type ?? "book");
   const [rating, setRating] = useState<number>(item?.rating ?? 0);
-  const [coverUrl, setCoverUrl] = useState(item?.coverUrl?.startsWith("/covers/") ? "" : item?.coverUrl ?? "");
+  const [coverUrl, setCoverUrl] = useState(item?.coverUrl?.startsWith("data:image/") ? "" : item?.coverUrl ?? "");
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const hasFile = selectedFile !== null;
   const [preview, setPreview] = useState<string | null>(
@@ -51,10 +54,22 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
     }
   }
 
+  async function submit(e:React.FormEvent<HTMLFormElement>){
+    e.preventDefault();if(pending)return;
+    const data=new FormData(e.currentTarget);setPending(true);setState(null);
+    try {
+      const parsed=parseInput(data);if("error" in parsed)throw new Error(parsed.error);
+      const cover=selectedFile?await readCover(selectedFile):removeCover?null:parsed.input.coverUrl??(item?.coverUrl?.startsWith("data:image/")?item.coverUrl:null);
+      const saved=saveItem({...parsed.input,coverUrl:cover},item?.id);
+      router.push("/shelf/"+saved.id);
+    } catch(err){setState({error:err instanceof Error?err.message:"Unable to save story."});}
+    finally{setPending(false);}
+  }
+
   const showRemoveCover = Boolean(item?.coverUrl) && !hasFile;
 
   return (
-    <form action={formAction} className="lotus-form">
+    <form onSubmit={submit} className="lotus-form">
       <div className="mb-6">
         <Link
           href={item ? `/shelf/${item.id}` : "/shelf"}
@@ -221,9 +236,9 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
                   onChange={(e) => {
                     setCoverUrl(e.target.value);
                     setRemoveCover(false);
-                    setPreview(e.target.value || (item?.coverUrl?.startsWith("/covers/") ? item.coverUrl : null));
+                    setPreview(e.target.value || (item?.coverUrl?.startsWith("data:image/") ? item.coverUrl : null));
                   }}
-                  placeholder={item?.coverUrl?.startsWith("/covers/") ? "Current uploaded cover retained" : "https://…"}
+                  placeholder={item?.coverUrl?.startsWith("data:image/") ? "Current uploaded cover retained" : "https://…"}
                   className={`${FIELD_CLASS} ${hasFile ? "opacity-50" : ""}`}
                 />
               </div>
