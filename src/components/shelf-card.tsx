@@ -9,9 +9,9 @@ export function ShelfCard({ item }: { item: ShelfItem }) {
   return (
     <Link
       href={`/shelf/${item.id}`}
-      className="group flex flex-col gap-3 rounded-2xl border border-border bg-card p-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:shadow-black/5 dark:hover:shadow-black/30"
+      className="group lotus-shelf-card"
     >
-      <div className="relative aspect-[2/3] overflow-hidden rounded-xl bg-border">
+      <div className="lotus-cover-frame relative aspect-[2/3] overflow-hidden bg-border">
         <CoverArt
           item={item}
           className="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-[1.04]"

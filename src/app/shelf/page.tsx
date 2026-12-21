@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getItems, type ShelfFilters } from "@/lib/items";
 import { ShelfToolbar } from "@/components/shelf-toolbar";
 import { ShelfCard } from "@/components/shelf-card";
+import { MOODS } from "@/lib/constants";
 import { EmptyState } from "@/components/empty-state";
 
 export default async function ShelfPage(props: PageProps<"/shelf">) {
@@ -40,14 +41,9 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
 
   return (
     <div className="animate-fade-up flex flex-col gap-6">
-      <header className="flex flex-col gap-1.5">
-        <h1 className="text-3xl font-semibold tracking-tight">My Shelf</h1>
-        <p className="text-muted">
-          Every book and movie that fits your mood.
-        </p>
-      </header>
+      <header className="lotus-page-heading"><div><span className="lotus-kicker">02 / THE COLLECTION</span><h1>Stories on your shelf.</h1><p>Keep what resonates, rediscover what you love.</p></div><Link href="/shelf/new" className="lotus-button">New story +</Link></header><nav aria-label="Quick mood filters" className="flex flex-wrap gap-2"><Link href="/shelf" className="border border-border px-3 py-2 text-sm">All moods</Link>{MOODS.map(m=><Link key={m.value} href={"/shelf?mood="+m.value} aria-current={filters.mood===m.value?"page":undefined} className={"border border-border px-3 py-2 text-sm "+(filters.mood===m.value?"bg-foreground text-background":"bg-card")}>{m.emoji} {m.label}</Link>)}</nav>
 
-      <ShelfToolbar initial={filters} />
+      <ShelfToolbar key={JSON.stringify(filters)} initial={filters} />
 
       <div className="flex items-center justify-between">
         <p className="text-sm text-muted">
@@ -80,7 +76,7 @@ export default async function ShelfPage(props: PageProps<"/shelf">) {
           />
         )
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="lotus-shelf-grid">
           {items.map((item) => (
             <ShelfCard key={item.id} item={item} />
           ))}

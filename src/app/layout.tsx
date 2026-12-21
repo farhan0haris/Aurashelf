@@ -42,12 +42,10 @@ export default function RootLayout({
       </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <Nav />
-        <main className="anim-main mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+        <main className="lotus-main anim-main">
           {children}
         </main>
-        <footer className="pb-8 text-center text-sm text-muted">
-          AuraShelf — track books &amp; movies by mood.
-        </footer>
+        <footer className="lotus-footer"><span>AURASHELF / THE PERSONAL CULTURE JOURNAL</span><span>BOOKS · FILMS · FEELINGS</span></footer>
       </body>
     </html>
   );

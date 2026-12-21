@@ -79,8 +79,11 @@ export function getItems(filters: ShelfFilters = {}): ShelfItem[] {
     params.push(filters.mood);
   }
   if (filters.rating) {
-    conditions.push("rating = ?");
-    params.push(Number(filters.rating));
+    const rating = Number(filters.rating);
+    if (Number.isInteger(rating) && rating >= 1 && rating <= 5) {
+      conditions.push("rating >= ?");
+      params.push(rating);
+    }
   }
   if (filters.status) {
     conditions.push("status = ?");

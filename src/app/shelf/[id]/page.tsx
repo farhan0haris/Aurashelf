@@ -36,7 +36,7 @@ export default async function ItemDetailPage(
   if (!item) notFound();
 
   return (
-    <div className="animate-fade-up flex flex-col gap-6">
+    <div className="lotus-detail animate-fade-up flex flex-col gap-6">
       <Link
         href="/shelf"
         className="text-sm text-muted hover:text-foreground"
@@ -44,7 +44,7 @@ export default async function ItemDetailPage(
         &larr; Back to shelf
       </Link>
 
-      <div className="flex flex-col gap-8 md:flex-row md:items-start">
+      <div className="lotus-detail-panel flex flex-col gap-8 md:flex-row md:items-start">
         <div className="mx-auto w-full max-w-[13rem] shrink-0 md:mx-0 md:sticky md:top-24">
           <div className="aspect-[2/3] overflow-hidden rounded-2xl border border-border bg-card shadow-lg shadow-black/5 dark:shadow-black/30">
             <CoverArt item={item} className="h-full w-full" />
@@ -67,7 +67,7 @@ export default async function ItemDetailPage(
               )}
             </div>
 
-            <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+            <span className="lotus-kicker">04 / FROM YOUR COLLECTION</span><h1>
               {item.title}
             </h1>
 
@@ -91,7 +91,7 @@ export default async function ItemDetailPage(
           </div>
 
           {item.notes && (
-            <section className="flex flex-col gap-2 rounded-2xl border border-border bg-card p-5">
+            <section className="lotus-notes flex flex-col gap-2 border border-border bg-card p-5">
               <h2 className="text-sm font-semibold text-muted">Notes</h2>
               <p className="whitespace-pre-wrap text-[0.95rem] leading-relaxed">
                 {item.notes}

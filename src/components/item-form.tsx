@@ -54,7 +54,7 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
   const showRemoveCover = Boolean(item?.coverUrl) && !hasFile;
 
   return (
-    <form action={formAction} className="mx-auto w-full max-w-2xl">
+    <form action={formAction} className="lotus-form">
       <div className="mb-6">
         <Link
           href={item ? `/shelf/${item.id}` : "/shelf"}
@@ -62,7 +62,7 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
         >
           &larr; Back
         </Link>
-        <h1 className="mt-2 text-2xl font-semibold tracking-tight">{title}</h1>
+        <span className="lotus-kicker mt-4 block">03 / THE STORY CARD</span><h1 className="mt-2">{title}</h1>
         <p className="mt-1 text-muted">{subtitle}</p>
       </div>
 
@@ -75,7 +75,7 @@ export function ItemForm({ action, item, title, subtitle }: ItemFormProps) {
         </div>
       )}
 
-      <div className="flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8">
+      <div className="lotus-form-panel flex flex-col gap-6 border border-border bg-card p-5 sm:p-8">
         <div className="flex flex-col gap-2">
           <label className="text-sm font-medium" htmlFor="title">
             Title <span className="text-red-500">*</span>

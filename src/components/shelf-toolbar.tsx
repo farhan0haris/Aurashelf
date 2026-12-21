@@ -31,7 +31,7 @@ export function ShelfToolbar({ initial }: ToolbarProps) {
   const [favorite, setFavorite] = useState(initial.favorite === "1");
   const [sort, setSort] = useState(initial.sort ?? "recent");
 
-  function buildParams(overrides: Record<string, string | undefined> = {}) {
+  function buildParams(overrides: Record<string, string | undefined> = {}, nextFavorite = favorite) {
     const params = new URLSearchParams();
     const values: Record<string, string | undefined> = {
       q,
@@ -50,12 +50,12 @@ export function ShelfToolbar({ initial }: ToolbarProps) {
     if (values.rating) params.set("rating", values.rating);
     if (values.status) params.set("status", values.status);
     if (values.sort && values.sort !== "recent") params.set("sort", values.sort);
-    if (favorite) params.set("favorite", "1");
+    if (nextFavorite) params.set("favorite", "1");
     return params;
   }
 
-  function navigate() {
-    const params = buildParams();
+  function navigate(overrides: Record<string, string | undefined> = {}, nextFavorite = favorite) {
+    const params = buildParams(overrides, nextFavorite);
     const qs = params.toString();
     router.push(qs ? `/shelf?${qs}` : "/shelf");
   }
@@ -75,12 +75,12 @@ export function ShelfToolbar({ initial }: ToolbarProps) {
       sort: setSort,
     };
     setters[field](value);
-    navigate();
+    navigate({ [field]: value });
   }
 
   function toggleFavorite() {
     setFavorite(!favorite);
-    navigate();
+    navigate({}, !favorite);
   }
 
   function clearAll() {
@@ -91,7 +91,7 @@ export function ShelfToolbar({ initial }: ToolbarProps) {
     q || type || genre || mood || rating || status || favorite || sort !== "recent";
 
   return (
-    <div className="flex flex-col gap-4">
+    <div className="lotus-toolbar flex flex-col gap-4">
       <form
         onSubmit={onSubmit}
         role="search"
